@@ -1,0 +1,2 @@
+a simple app to display how we use the views and how to make the html and send it ready to client whichc is somethng we saw in the next js framework where here we use the syntax of <%%> to add js and we use the render function and send the value to the file and display the file on the browser
+to send helping static files like js and css we atactch them in their respective tags and they are called on the client 
