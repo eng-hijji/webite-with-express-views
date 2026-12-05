@@ -1,0 +1,39 @@
+const express = require('express');
+const path = require('path');
+const { getAllUsers } = require('../db/queries');
+const app = express();
+
+const port = 3000;
+app.set('views', path.join(__dirname, '../views'));
+app.set('view engine', 'ejs');
+const messages = [
+  { text: "Hi there!", user: "Amando", added: new Date() },
+  { text: "Hello World!", user: "Charles", added: new Date() }
+];
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.use(express.static(path.join(__dirname, '../public')));
+
+app.get('/',async (req,res)=>{
+  const users = await getAllUsers();
+  const messages = await getMessages();
+  res.render('index', { users: users, messages: messages });
+});
+
+app.get('/new', (req, res) => {
+  res.render('form');
+});
+
+app.post('/new', async (req, res) => {
+  const { user, text } = req.body;
+  // here the name attributes of the input fields in the form are used to access the values entered by the user
+  if (user && text) {
+    messages.push({ text, user, added: new Date() });
+  }
+  await insertUsername(user,text);
+  res.redirect('/');
+});
+
+app.listen(port,()=>{
+    console.log(`Server is running on port ${port}`);
+});

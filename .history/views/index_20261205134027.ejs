@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts & Messages</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Contact List</h1>
+      <a href="/new" class="btn" style="text-decoration: none;">+ Add Contact</a>
+    </header>
+
+    <div class="contacts-grid">
+      <% users.forEach(user => { %>
+        <div class="contact-card">
+          <h3><%= user.username %></h3>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+
+</body>
+</html>

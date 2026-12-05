@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { getAllUsers, getMessages, insertUsername, insertMessage, getFilteredMessages } = require('../db/queries');
 const app = express();
 
 const port = 3000;
@@ -13,20 +14,25 @@ app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(express.static(path.join(__dirname, '../public')));
 
-app.get('/',(req,res)=>{
-  res.render('index', { messages: messages });
+app.get('/', async (req, res, next) => {
+  try {
+    const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+    const messages = search ? await getFilteredMessages(search) : await getMessages();
+    res.render('index', { messages, search });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.get('/new', (req, res) => {
   res.render('form');
 });
 
-app.post('/new', (req, res) => {
+app.post('/new', async (req, res) => {
   const { user, text } = req.body;
   // here the name attributes of the input fields in the form are used to access the values entered by the user
-  if (user && text) {
-    messages.push({ text, user, added: new Date() });
-  }
+
+  await insertMessage(user,text);
   res.redirect('/');
 });
 
